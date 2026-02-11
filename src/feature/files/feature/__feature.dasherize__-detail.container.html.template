@@ -1,0 +1,45 @@
+<div class="<%= feature.dasherize %>-detail">
+  <header class="detail-header">
+    <a routerLink=".." class="back-link">
+      &larr; Back to <%= featurePlural.classify %>
+    </a>
+  </header>
+
+  @if (<% if (withFacade) { %>facade<% } else { %>store<% } %>.loading()) {
+    <div class="loading-indicator">
+      <span>Loading...</span>
+    </div>
+  }
+
+  @if (selected<%= entity.classify %>(); as <%= entity.camelize %>) {
+    <article class="detail-content">
+      <h1>{{ <%= entity.camelize %>.name }}</h1>
+      
+      <section class="detail-section">
+        <h2>Details</h2>
+        <dl>
+          <dt>ID</dt>
+          <dd>{{ <%= entity.camelize %>.id }}</dd>
+          <!-- Add more fields as needed -->
+        </dl>
+      </section>
+<% if (withCrud) { %>
+      <footer class="detail-actions">
+        <button class="btn-secondary" (click)="onEdit(<%= entity.camelize %>)">
+          Edit
+        </button>
+        <button class="btn-danger" (click)="onDelete(<%= entity.camelize %>)">
+          Delete
+        </button>
+      </footer>
+<% } %>
+    </article>
+  }
+
+  @if (!<% if (withFacade) { %>facade<% } else { %>store<% } %>.loading() && !selected<%= entity.classify %>()) {
+    <div class="not-found">
+      <p><%= entity.classify %> not found</p>
+      <a routerLink="..">Return to list</a>
+    </div>
+  }
+</div>

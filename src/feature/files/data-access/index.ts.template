@@ -1,0 +1,14 @@
+export { <%= storeClassName %> } from './+state/<%= feature.dasherize %>.store';
+<% if (withFacade) { %>export { <%= facadeClassName %> } from './+state/<%= feature.dasherize %>.facade';<% } %>
+
+export type { 
+  <%= entity.classify %>,
+  <%= entity.classify %>Id,
+  <%= entity.classify %>Filters,
+  Create<%= entity.classify %>Dto,
+  Update<%= entity.classify %>Dto,
+} from './<%= feature.dasherize %>.models';
+
+export { is<%= entity.classify %> } from './<%= feature.dasherize %>.models';
+
+export { <%= apiServiceName %> } from './<%= feature.dasherize %>.api';

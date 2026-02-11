@@ -1,0 +1,4 @@
+<div class="<%= feature.dasherize %>-<%= component.dasherize %>">
+  <!-- Component content here -->
+  <p><%= feature.classify %> <%= component.classify %> Component</p>
+</div>

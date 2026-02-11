@@ -1,0 +1,70 @@
+export type <%= entity.classify %>Id = string;
+
+export interface <%= entity.classify %> {
+  id: <%= entity.classify %>Id;
+  name: string;
+  description?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export type Create<%= entity.classify %>Dto = Omit<<%= entity.classify %>, 'id' | 'createdAt' | 'updatedAt'>;
+
+export type Update<%= entity.classify %>Dto = Partial<Omit<<%= entity.classify %>, 'id' | 'createdAt' | 'updatedAt'>>;
+
+export interface <%= entity.classify %>ApiDto {
+  id: string;
+  name: string;
+  description?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface <%= entity.classify %>Filters {
+  search?: string;
+  status?: string;
+  fromDate?: Date;
+  toDate?: Date;
+}
+
+export interface <%= entity.classify %>Pagination {
+  page: number;
+  pageSize: number;
+  total?: number;
+}
+
+export interface <%= entity.classify %>Sort {
+  field: keyof <%= entity.classify %>;
+  direction: 'asc' | 'desc';
+}
+
+export interface <%= entity.classify %>QueryOptions {
+  filters?: <%= entity.classify %>Filters;
+  pagination?: <%= entity.classify %>Pagination;
+  sort?: <%= entity.classify %>Sort;
+}
+
+export interface <%= entity.classify %>WithState extends <%= entity.classify %> {
+  _loading?: boolean;
+  _error?: string;
+  _dirty?: boolean;
+}
+
+export function is<%= entity.classify %>(value: unknown): value is <%= entity.classify %> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'id' in value &&
+    'name' in value
+  );
+}
+
+export function transform<%= entity.classify %>FromApi(dto: <%= entity.classify %>ApiDto): <%= entity.classify %> {
+  return {
+    id: dto.id,
+    name: dto.name,
+    description: dto.description,
+    createdAt: new Date(dto.created_at),
+    updatedAt: new Date(dto.updated_at),
+  };
+}

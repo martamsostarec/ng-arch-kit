@@ -1,0 +1,38 @@
+<div class="<%= feature.dasherize %>-page">
+  <header class="page-header">
+    <h1><%= featurePlural.classify %></h1><% if (withCrud) { %>
+    <button 
+      class="btn-primary" 
+      (click)="onCreate()">
+      Add <%= entity.classify %>
+    </button><% } %>
+  </header>
+
+  @if (<% if (withFacade) { %>facade<% } else { %>store<% } %>.loading()) {
+    <div class="loading-indicator">
+      <span>Loading <%= feature.dasherize %>...</span>
+    </div>
+  }
+
+  @if (<% if (withFacade) { %>facade<% } else { %>store<% } %>.error(); as error) {
+    <div class="error-message">
+      <span>{{ error }}</span>
+      <button (click)="onRetry()">Retry</button>
+    </div>
+  }
+<% if (uiComponents.includes('filters')) { %>
+  <app-<%= feature.dasherize %>-filters
+    [activeFilters]="<% if (withFacade) { %>facade<% } else { %>store<% } %>.filters()"
+    (filtersChange)="onFiltersChange($event)">
+  </app-<%= feature.dasherize %>-filters>
+<% } %>
+<% if (uiComponents.includes('list')) { %>
+  <app-<%= feature.dasherize %>-list
+    [<%= feature.camelize %>]="<% if (withFacade) { %>facade<% } else { %>store<% } %>.filtered<%= featurePlural.classify %>()"
+    [selectedId]="<% if (withFacade) { %>facade<% } else { %>store<% } %>.selectedId()"
+    (itemSelect)="onSelect($event)"<% if (withCrud) { %>
+    (edit)="onEdit($event)"
+    (delete)="onDelete($event)"<% } %>>
+  </app-<%= feature.dasherize %>-list>
+<% } %>
+</div>

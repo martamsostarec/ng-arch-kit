@@ -1,0 +1,39 @@
+import { Component, OnInit, inject, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule, ActivatedRoute } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs/operators';
+<% if (isContainer) { %>
+import { <%= feature.classify %>sFacade } from '../data-access';
+import { <%= entity.classify %> } from '../data-access';
+<% } %>
+
+@Component({
+  selector: 'app-<%= component.dasherize %>',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './<%= component.dasherize %>.<%= componentType %>.html',
+  styleUrl: './<%= component.dasherize %>.<%= componentType %>.scss'
+})
+export class <%= classify(component.dasherize) %>Component<% if (isContainer) { %> implements OnInit<% } %> {
+<% if (isContainer) { %>
+  private readonly route = inject(ActivatedRoute);
+  protected readonly facade = inject(<%= feature.classify %>sFacade);
+
+  protected readonly routeParams = toSignal(
+    this.route.paramMap.pipe(
+      map(params => {
+        const result: Record<string, string | null> = {};
+        params.keys.forEach(key => {
+          result[key] = params.get(key);
+        });
+        return result;
+      })
+    )
+  );
+
+  ngOnInit(): void {
+    // Load data based on route params
+  }
+<% } %>
+}

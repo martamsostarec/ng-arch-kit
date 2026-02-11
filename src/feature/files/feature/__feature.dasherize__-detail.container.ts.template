@@ -1,0 +1,48 @@
+import { Component, OnInit, inject, input, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule, ActivatedRoute } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs/operators';<% if (withFacade) { %>
+import { <%= facadeClassName %> } from '../data-access';<% } else { %>
+import { <%= storeClassName %> } from '../data-access';<% } %>
+import { <%= entity.classify %> } from '../data-access';
+
+@Component({
+  selector: 'app-<%= feature.dasherize %>-detail',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './<%= feature.dasherize %>-detail.container.html',
+  styleUrl: './<%= feature.dasherize %>-detail.container.scss'
+})
+export class <%= entity.classify %>DetailComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  protected readonly <% if (withFacade) { %>facade = inject(<%= facadeClassName %>)<% } else { %>store = inject(<%= storeClassName %>)<% } %>;
+
+  private readonly routeId = toSignal(
+    this.route.paramMap.pipe(map(params => params.get('id')))
+  );
+
+  protected readonly selected<%= entity.classify %> = computed(() => {
+    const id = this.routeId();
+    if (!id) return null;
+    return this.<% if (withFacade) { %>facade<% } else { %>store<% } %>.entities().find(e => e.id === id) ?? null;
+  });
+
+  ngOnInit(): void {
+    const id = this.routeId();
+    if (id) {
+      this.<% if (withFacade) { %>facade.select(id)<% } else { %>store.select(id)<% } %>;
+    }
+  }
+<% if (withCrud) { %>
+  onEdit(<%= entity.camelize %>: <%= entity.classify %>): void {
+    // TODO: Navigate to edit view or open edit modal
+  }
+
+  onDelete(<%= entity.camelize %>: <%= entity.classify %>): void {
+    if (confirm('Are you sure you want to delete this <%= entity.camelize %>?')) {
+      this.<% if (withFacade) { %>facade.delete(<%= entity.camelize %>.id)<% } else { %>store.delete(<%= entity.camelize %>.id)<% } %>;
+    }
+  }
+<% } %>
+}

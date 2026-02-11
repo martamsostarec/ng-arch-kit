@@ -1,0 +1,45 @@
+<div class="books-detail">
+  <header class="detail-header">
+    <a routerLink=".." class="back-link">
+      &larr; Back to Books
+    </a>
+  </header>
+
+  @if (facade.loading()) {
+    <div class="loading-indicator">
+      <span>Loading...</span>
+    </div>
+  }
+
+  @if (selectedBook(); as book) {
+    <article class="detail-content">
+      <h1>{{ book.name }}</h1>
+      
+      <section class="detail-section">
+        <h2>Details</h2>
+        <dl>
+          <dt>ID</dt>
+          <dd>{{ book.id }}</dd>
+          <dt>Description</dt>
+          <dd>{{ book.description || 'No description' }}</dd>
+        </dl>
+      </section>
+
+      <footer class="detail-actions">
+        <button class="btn-secondary" (click)="onEdit(book)">
+          Edit
+        </button>
+        <button class="btn-danger" (click)="onDelete(book)">
+          Delete
+        </button>
+      </footer>
+    </article>
+  }
+
+  @if (!facade.loading() && !selectedBook()) {
+    <div class="not-found">
+      <p>Book not found</p>
+      <a routerLink="..">Return to list</a>
+    </div>
+  }
+</div>

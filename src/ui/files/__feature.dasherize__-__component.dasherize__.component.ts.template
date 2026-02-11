@@ -1,0 +1,27 @@
+import { Component, input, output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+<% if (inputs.some(i => i.type === entity.classify || i.type === entity.classify + '[]')) { %>
+import { <%= entity.classify %> } from '../../data-access';
+<% } %>
+
+@Component({
+  selector: 'app-<%= feature.dasherize %>-<%= component.dasherize %>',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './<%= feature.dasherize %>-<%= component.dasherize %>.component.html',
+  styleUrl: './<%= feature.dasherize %>-<%= component.dasherize %>.component.scss'
+})
+export class <%= feature.classify %><%= component.classify %>Component {
+<% for (const inp of inputs) { %>
+  readonly <%= inp.name %> = input<<%= inp.type %>>();
+<% } %>
+<% if (inputs.length === 0) { %>
+  // readonly item = input.required<<%= entity.classify %>>();
+<% } %>
+<% for (const out of outputs) { %>
+  readonly <%= out.name %> = output<<%= out.type %>>();
+<% } %>
+<% if (outputs.length === 0) { %>
+  // readonly select = output<<%= entity.classify %>>();
+<% } %>
+}

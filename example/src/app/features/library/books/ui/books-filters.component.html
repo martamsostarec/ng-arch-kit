@@ -1,0 +1,22 @@
+<div class="filters-container">
+  <div class="search-box">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search books..."
+      [ngModel]="searchValue"
+      (ngModelChange)="onSearchChange($event)"
+    />
+    @if (searchValue) {
+      <button class="clear-btn" (click)="onClearSearch()">✕</button>
+    }
+  </div>
+
+  <div class="filter-actions">
+    @if (hasActiveFilters()) {
+      <button class="btn-text" (click)="onClearAll()">
+        Clear all filters
+      </button>
+    }
+  </div>
+</div>

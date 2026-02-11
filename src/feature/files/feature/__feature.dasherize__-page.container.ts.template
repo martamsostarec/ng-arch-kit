@@ -1,0 +1,53 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';<% if (withFacade) { %>
+import { <%= facadeClassName %> } from '../data-access';<% } else { %>
+import { <%= storeClassName %> } from '../data-access';<% } %><% for (const comp of uiComponents) { %>
+import { <%= classify(feature.dasherize) %><%= classify(comp) %>Component } from '../ui';<% } %>
+import { <%= entity.classify %> } from '../data-access';
+
+@Component({
+  selector: 'app-<%= feature.dasherize %>-page',
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,<% for (const comp of uiComponents) { %>
+    <%= classify(feature.dasherize) %><%= classify(comp) %>Component,<% } %>
+  ],
+  templateUrl: './<%= feature.dasherize %>-page.container.html',
+  styleUrl: './<%= feature.dasherize %>-page.container.scss'
+})
+export class <%= featurePlural.classify %>PageComponent implements OnInit {
+  protected readonly <% if (withFacade) { %>facade = inject(<%= facadeClassName %>)<% } else { %>store = inject(<%= storeClassName %>)<% } %>;
+
+  ngOnInit(): void {
+    this.<% if (withFacade) { %>facade.load()<% } else { %>store.load()<% } %>;
+  }
+
+  onSelect(<%= entity.camelize %>: <%= entity.classify %>): void {
+    this.<% if (withFacade) { %>facade.select(<%= entity.camelize %>.id)<% } else { %>store.select(<%= entity.camelize %>.id)<% } %>;
+  }
+<% if (uiComponents.includes('filters')) { %>
+  onFiltersChange(filters: Record<string, unknown>): void {
+    this.<% if (withFacade) { %>facade.setFilters(filters)<% } else { %>store.setFilters(filters)<% } %>;
+  }
+<% } %>
+<% if (withCrud) { %>
+  onCreate(): void {
+    // TODO: Navigate to create form or open modal
+  }
+
+  onEdit(<%= entity.camelize %>: <%= entity.classify %>): void {
+    // TODO: Navigate to edit form or open modal
+  }
+
+  onDelete(<%= entity.camelize %>: <%= entity.classify %>): void {
+    if (confirm('Are you sure you want to delete this <%= entity.camelize %>?')) {
+      this.<% if (withFacade) { %>facade.delete(<%= entity.camelize %>.id)<% } else { %>store.delete(<%= entity.camelize %>.id)<% } %>;
+    }
+  }
+<% } %>
+  onRetry(): void {
+    this.<% if (withFacade) { %>facade.load()<% } else { %>store.load()<% } %>;
+  }
+}

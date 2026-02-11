@@ -1,0 +1,19 @@
+<div class="<%= feature.dasherize %>-shell">
+  <section class="shell-main">
+<% if (uiComponents.includes('filters')) { %>
+    <app-<%= feature.dasherize %>-filters
+      [activeFilters]="activeFilters()"
+      (filtersChange)="filtersChange.emit($event)">
+    </app-<%= feature.dasherize %>-filters>
+<% } %>
+<% if (uiComponents.includes('list')) { %>
+    <app-<%= feature.dasherize %>-list
+      [<%= feature.camelize %>]="<%= feature.camelize %>()"
+      [selectedId]="selectedId()"
+      (itemSelect)="itemSelect.emit($event)"
+      (edit)="edit.emit($event)"
+      (delete)="deleteItem.emit($event)">
+    </app-<%= feature.dasherize %>-list>
+<% } %>
+  </section>
+</div>

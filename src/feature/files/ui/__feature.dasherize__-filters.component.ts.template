@@ -1,0 +1,51 @@
+import { Component, input, output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-<%= feature.dasherize %>-filters',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './<%= feature.dasherize %>-filters.component.html',
+  styleUrl: './<%= feature.dasherize %>-filters.component.scss'
+})
+export class <%= classify(feature.dasherize) %>FiltersComponent {
+  // Inputs
+  readonly activeFilters = input<Record<string, unknown>>({});
+
+  // Outputs
+  readonly filtersChange = output<Record<string, unknown>>();
+
+  // Local state for form binding
+  searchValue = '';
+
+  hasActiveFilters(): boolean {
+    const filters = this.activeFilters();
+    return Object.keys(filters).length > 0;
+  }
+
+  onSearchChange(value: string): void {
+    this.searchValue = value;
+    const filters = { ...this.activeFilters() };
+    
+    if (value) {
+      filters['search'] = value;
+    } else {
+      delete filters['search'];
+    }
+    
+    this.filtersChange.emit(filters);
+  }
+
+  onClearSearch(): void {
+    this.searchValue = '';
+    const filters = { ...this.activeFilters() };
+    delete filters['search'];
+    this.filtersChange.emit(filters);
+  }
+
+  onClearAll(): void {
+    this.searchValue = '';
+    this.filtersChange.emit({});
+  }
+}

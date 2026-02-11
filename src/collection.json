@@ -1,0 +1,23 @@
+{
+  "$schema": "../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "feature": {
+      "description": "Generate a complete feature with Signal Store, routes, smart/dumb components",
+      "factory": "./feature/index#feature",
+      "schema": "./feature/schema.json",
+      "aliases": ["f"]
+    },
+    "ui": {
+      "description": "Generate a dumb (presentational) UI component",
+      "factory": "./ui/index#ui",
+      "schema": "./ui/schema.json",
+      "aliases": ["u"]
+    },
+    "route": {
+      "description": "Add a child route to an existing feature",
+      "factory": "./route/index#route",
+      "schema": "./route/schema.json",
+      "aliases": ["r"]
+    }
+  }
+}

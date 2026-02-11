@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json.schemastore.org/eslintrc",
+  "root": true,
+  "ignorePatterns": ["projects/**/*"],
+  "overrides": [
+    {
+      "files": ["*.ts"],
+      "parserOptions": {
+        "project": ["tsconfig.json"],
+        "createDefaultProgram": true
+      },
+      "extends": [
+        "eslint:recommended",
+        "plugin:@typescript-eslint/recommended",
+        "plugin:@angular-eslint/recommended",
+        "plugin:@angular-eslint/template/process-inline-templates"
+      ],
+      "rules": {
+        "@angular-eslint/directive-selector": [
+          "error",
+          {
+            "type": "attribute",
+            "prefix": "app",
+            "style": "camelCase"
+          }
+        ],
+        "@angular-eslint/component-selector": [
+          "error",
+          {
+            "type": "element",
+            "prefix": "app",
+            "style": "kebab-case"
+          }
+        ],
+        
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "_comment": "UI components cannot import from data-access layer",
+                "group": ["**/data-access", "**/data-access/**", "**/**/+state/**"],
+                "message": "UI components are dumb/presentational and must not import from data-access layer. Use @input() and @output() instead."
+              },
+              {
+                "_comment": "UI components cannot import from feature layer",
+                "group": ["**/feature", "**/feature/**"],
+                "message": "UI components cannot import from feature layer."
+              },
+              {
+                "_comment": "Prevent importing internal files - use barrel exports",
+                "group": ["**/+state/*", "!**/+state/index", "!**/+state"],
+                "message": "Import from the barrel file (index.ts) instead of internal files."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    
+    {
+      "_comment": "Rules specifically for UI layer components",
+      "files": ["**/ui/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/data-access", "**/data-access/**", "**/+state/**"],
+                "message": "UI components are DUMB/PRESENTATIONAL and MUST NOT import from data-access layer. Receive data via @input() and emit events via @output()."
+              },
+              {
+                "group": ["**/feature", "**/feature/**"],
+                "message": "UI components MUST NOT import from feature layer."
+              },
+              {
+                "group": ["@angular/router"],
+                "message": "UI components should not use routing directly. Let container components handle navigation."
+              },
+              {
+                "group": ["@angular/common/http", "HttpClient"],
+                "message": "UI components should not make HTTP calls. Use services in data-access layer."
+              },
+              {
+                "group": ["@ngrx/signals", "@ngrx/store", "@ngrx/effects"],
+                "message": "UI components should not access state management directly. Use @input() and @output()."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    
+    {
+      "_comment": "Rules specifically for data-access layer",
+      "files": ["**/data-access/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/feature", "**/feature/**"],
+                "message": "Data-access layer cannot import from feature layer."
+              },
+              {
+                "group": ["**/ui", "**/ui/**"],
+                "message": "Data-access layer cannot import from UI layer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    
+    {
+      "_comment": "Rules specifically for feature layer (containers/smart components)",
+      "files": ["**/feature/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "_comment": "Feature can import from data-access, ui, and util - but not from other features",
+                "group": ["**/features/*/!(data-access|ui|util|feature)/**"],
+                "message": "Features should not import internal modules from other features. Use the feature's public API (index.ts)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    
+    {
+      "_comment": "Rules specifically for util layer",
+      "files": ["**/util/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/feature", "**/feature/**"],
+                "message": "Util layer cannot import from feature layer."
+              },
+              {
+                "group": ["**/ui", "**/ui/**"],
+                "message": "Util layer cannot import from UI layer."
+              },
+              {
+                "group": ["**/data-access", "**/data-access/**"],
+                "message": "Util layer cannot import from data-access layer."
+              },
+              {
+                "group": ["@angular/*", "!@angular/core"],
+                "message": "Util should contain pure functions with minimal Angular dependencies."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    
+    {
+      "_comment": "Cross-feature import prevention",
+      "files": ["**/features/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "_comment": "Prevent direct cross-feature imports - must go through index.ts",
+                "group": [
+                  "../../../**/features/**",
+                  "../../../../**/features/**",
+                  "../../../../../**/features/**"
+                ],
+                "message": "Cross-feature imports are not allowed. Features should be independent. Use shared libraries or services for shared functionality."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    
+    {
+      "files": ["*.html"],
+      "extends": [
+        "plugin:@angular-eslint/template/recommended",
+        "plugin:@angular-eslint/template/accessibility"
+      ],
+      "rules": {}
+    }
+  ]
+}

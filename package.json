@@ -1,0 +1,45 @@
+{
+  "name": "ng-arch-kit",
+  "version": "1.0.0",
+  "description": "Angular Schematics collection for feature-first architecture with Standalone Components and Signal Store",
+  "keywords": [
+    "angular",
+    "schematics",
+    "architecture",
+    "signal-store",
+    "ngrx",
+    "standalone",
+    "feature-first"
+  ],
+  "author": "Marta Šostarec Ćosić",
+  "license": "MIT",
+  "schematics": "./src/collection.json",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/martamsostarec/ng-arch-kit.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "test": "npm run build && jasmine src/**/*_spec.js",
+    "clean": "rm -rf src/**/*.js src/**/*.js.map src/**/*.d.ts"
+  },
+  "dependencies": {
+    "@angular-devkit/core": "^19.0.0",
+    "@angular-devkit/schematics": "^19.0.0",
+    "@schematics/angular": "^19.0.0",
+    "typescript": "^5.6.0"
+  },
+  "devDependencies": {
+    "@types/jasmine": "^5.1.0",
+    "@types/node": "^20.0.0",
+    "jasmine": "^5.1.0"
+  },
+  "peerDependencies": {
+    "@angular/cli": ">=17.0.0",
+    "@ngrx/signals": ">=17.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,78 @@
+import { Injectable, computed, inject } from '@angular/core';
+import { <%= storeClassName %> } from './<%= feature.dasherize %>.store';
+import { <%= entity.classify %> } from '../<%= feature.dasherize %>.models';
+
+@Injectable({ providedIn: 'root' })
+export class <%= facadeClassName %> {
+  private readonly store = inject(<%= storeClassName %>);
+
+  readonly vm = computed(() => ({
+    <%= feature.camelize %>: this.store.entities(),
+    filtered<%= featurePlural.classify %>: this.store.filtered<%= featurePlural.classify %>(),
+    selected<%= entity.classify %>: this.store.selected<%= entity.classify %>(),
+    loading: this.store.loading(),
+    error: this.store.error(),
+    hasEntities: this.store.hasEntities(),
+    stats: this.store.stats(),
+  }));
+
+  readonly entities = this.store.entities;
+  readonly filtered<%= featurePlural.classify %> = this.store.filtered<%= featurePlural.classify %>;
+  readonly selected<%= entity.classify %> = this.store.selected<%= entity.classify %>;
+  readonly selectedId = this.store.selectedId;
+  readonly loading = this.store.loading;
+  readonly error = this.store.error;
+  readonly filters = this.store.filters;
+  readonly stats = this.store.stats;
+
+  load(): void {
+    this.store.load();
+  }
+
+  select(id: string | null): void {
+    this.store.select(id);
+  }
+
+  clearSelection(): void {
+    this.store.clearSelection();
+  }
+
+  setFilters(filters: Record<string, unknown>): void {
+    this.store.setFilters(filters as any);
+  }
+
+  clearFilters(): void {
+    this.store.clearFilters();
+  }
+<% if (withCrud) { %>
+  save(<%= entity.camelize %>: <%= entity.classify %>): void {
+    if (<%= entity.camelize %>.id) {
+      this.store.update(<%= entity.camelize %>);
+    } else {
+      this.store.create(<%= entity.camelize %>);
+    }
+  }
+
+  create(<%= entity.camelize %>: <%= entity.classify %>): void {
+    this.store.create(<%= entity.camelize %>);
+  }
+
+  update(<%= entity.camelize %>: <%= entity.classify %>): void {
+    this.store.update(<%= entity.camelize %>);
+  }
+
+  delete(id: string): void {
+    this.store.delete(id);
+  }
+
+  deleteSelected(): void {
+    const id = this.store.selectedId();
+    if (id) {
+      this.store.delete(id);
+    }
+  }
+<% } %>
+  reset(): void {
+    this.store.reset();
+  }
+}

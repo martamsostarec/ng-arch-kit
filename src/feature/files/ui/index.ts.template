@@ -1,0 +1,2 @@
+export { <%= classify(feature.dasherize) %>ListComponent } from './<%= feature.dasherize %>-list.component';
+export { <%= classify(feature.dasherize) %>FiltersComponent } from './<%= feature.dasherize %>-filters.component';

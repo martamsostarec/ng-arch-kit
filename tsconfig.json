@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "lib": ["ES2022"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "declaration": true,
+    "target": "ES2022",
+    "outDir": ".",
+    "rootDir": ".",
+    "skipLibCheck": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "types": ["node", "jasmine"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "src/**/files/**/*"]
+}

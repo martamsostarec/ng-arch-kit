@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "ng-arch-kit-route",
+  "title": "Add a child route to an existing feature",
+  "type": "object",
+  "properties": {
+    "domain": {
+      "type": "string",
+      "description": "The domain/module name (e.g., 'library')",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "What is the domain name?"
+    },
+    "feature": {
+      "type": "string",
+      "description": "The feature name (e.g., 'books')",
+      "$default": {
+        "$source": "argv",
+        "index": 1
+      },
+      "x-prompt": "What is the feature name?"
+    },
+    "path": {
+      "type": "string",
+      "description": "The route path (e.g., ':id', 'new', 'edit/:id')",
+      "$default": {
+        "$source": "argv",
+        "index": 2
+      },
+      "x-prompt": "What is the route path?"
+    },
+    "component": {
+      "type": "string",
+      "description": "The component name for this route",
+      "alias": "c"
+    },
+    "lazy": {
+      "type": "boolean",
+      "description": "Lazy load the route component",
+      "default": true
+    },
+    "container": {
+      "type": "boolean",
+      "description": "Generate as a smart/container component",
+      "default": true
+    },
+    "project": {
+      "type": "string",
+      "description": "The name of the project",
+      "$default": {
+        "$source": "projectName"
+      }
+    },
+    "skipTests": {
+      "type": "boolean",
+      "description": "Skip generating test files",
+      "default": false
+    }
+  },
+  "required": ["domain", "feature", "path"]
+}

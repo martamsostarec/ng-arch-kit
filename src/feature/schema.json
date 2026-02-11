@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "ng-arch-kit-feature",
+  "title": "Generate a complete feature",
+  "type": "object",
+  "properties": {
+    "domain": {
+      "type": "string",
+      "description": "The domain/module name (e.g., 'library')",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "What is the domain name (e.g., 'library', 'admin')?"
+    },
+    "name": {
+      "type": "string",
+      "description": "The feature name (e.g., 'books')",
+      "$default": {
+        "$source": "argv",
+        "index": 1
+      },
+      "x-prompt": "What is the feature name (e.g., 'books', 'users')?"
+    },
+    "entity": {
+      "type": "string",
+      "description": "The entity name (e.g., 'Book'). Defaults to singular of feature name.",
+      "alias": "e"
+    },
+    "route": {
+      "type": "string",
+      "description": "The route path. Defaults to the feature name.",
+      "alias": "r"
+    },
+    "withFacade": {
+      "type": "boolean",
+      "description": "Generate a facade layer between components and store",
+      "default": false,
+      "alias": "f"
+    },
+    "withUi": {
+      "type": "string",
+      "description": "Comma-separated list of UI components to generate (e.g., 'list,filters,card')",
+      "default": "list"
+    },
+    "crud": {
+      "type": "boolean",
+      "description": "Generate CRUD operations in the store",
+      "default": true
+    },
+    "project": {
+      "type": "string",
+      "description": "The name of the project",
+      "$default": {
+        "$source": "projectName"
+      }
+    },
+    "skipTests": {
+      "type": "boolean",
+      "description": "Skip generating test files",
+      "default": false
+    }
+  },
+  "required": ["domain", "name"]
+}

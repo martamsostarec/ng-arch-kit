@@ -1,0 +1,130 @@
+import { <%= entity.classify %>, <%= entity.classify %>Filters } from '../data-access';
+
+export function filterBySearch(
+  entities: <%= entity.classify %>[],
+  search: string
+): <%= entity.classify %>[] {
+  if (!search || !search.trim()) {
+    return entities;
+  }
+  
+  const searchLower = search.toLowerCase().trim();
+  
+  return entities.filter((entity) => {
+    const nameMatch = entity.name?.toLowerCase().includes(searchLower);
+    const descMatch = entity.description?.toLowerCase().includes(searchLower);
+    return nameMatch || descMatch;
+  });
+}
+
+export function applyFilters(
+  entities: <%= entity.classify %>[],
+  filters: <%= entity.classify %>Filters
+): <%= entity.classify %>[] {
+  let result = [...entities];
+  
+  if (filters.search) {
+    result = filterBySearch(result, filters.search);
+  }
+  
+  if (filters.fromDate) {
+    result = result.filter((e) => new Date(e.createdAt) >= filters.fromDate!);
+  }
+  
+  if (filters.toDate) {
+    result = result.filter((e) => new Date(e.createdAt) <= filters.toDate!);
+  }
+  
+  return result;
+}
+
+export function sortBy<K extends keyof <%= entity.classify %>>(
+  entities: <%= entity.classify %>[],
+  field: K,
+  direction: 'asc' | 'desc' = 'asc'
+): <%= entity.classify %>[] {
+  return [...entities].sort((a, b) => {
+    const aVal = a[field];
+    const bVal = b[field];
+    
+    if (aVal === bVal) return 0;
+    if (aVal === null || aVal === undefined) return 1;
+    if (bVal === null || bVal === undefined) return -1;
+    
+    const comparison = aVal < bVal ? -1 : 1;
+    return direction === 'asc' ? comparison : -comparison;
+  });
+}
+
+export function sortByName(
+  entities: <%= entity.classify %>[],
+  direction: 'asc' | 'desc' = 'asc'
+): <%= entity.classify %>[] {
+  return sortBy(entities, 'name', direction);
+}
+
+export function sortByCreatedAt(
+  entities: <%= entity.classify %>[],
+  direction: 'asc' | 'desc' = 'desc'
+): <%= entity.classify %>[] {
+  return sortBy(entities, 'createdAt', direction);
+}
+
+export function findById(
+  entities: <%= entity.classify %>[],
+  id: string | null
+): <%= entity.classify %> | null {
+  if (!id) return null;
+  return entities.find((e) => e.id === id) ?? null;
+}
+
+export function getIds(entities: <%= entity.classify %>[]): string[] {
+  return entities.map((e) => e.id);
+}
+
+export function exists(entities: <%= entity.classify %>[], id: string): boolean {
+  return entities.some((e) => e.id === id);
+}
+
+export function toOptions(
+  entities: <%= entity.classify %>[]
+): Array<{ value: string; label: string }> {
+  return entities.map((e) => ({
+    value: e.id,
+    label: e.name,
+  }));
+}
+
+export function groupBy<K extends keyof <%= entity.classify %>>(
+  entities: <%= entity.classify %>[],
+  field: K
+): Map<<%= entity.classify %>[K], <%= entity.classify %>[]> {
+  const groups = new Map<<%= entity.classify %>[K], <%= entity.classify %>[]>();
+  
+  for (const entity of entities) {
+    const key = entity[field];
+    const group = groups.get(key) || [];
+    group.push(entity);
+    groups.set(key, group);
+  }
+  
+  return groups;
+}
+
+export function calculateStats(entities: <%= entity.classify %>[]): {
+  total: number;
+  newest: <%= entity.classify %> | null;
+  oldest: <%= entity.classify %> | null;
+} {
+  if (entities.length === 0) {
+    return { total: 0, newest: null, oldest: null };
+  }
+  
+  const sorted = sortByCreatedAt(entities, 'desc');
+  
+  return {
+    total: entities.length,
+    newest: sorted[0],
+    oldest: sorted[sorted.length - 1],
+  };
+}

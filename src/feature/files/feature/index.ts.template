@@ -1,0 +1,4 @@
+export { <%= routesExportName %> } from './<%= feature.dasherize %>.routes';
+export { <%= featurePlural.classify %>PageComponent } from './<%= feature.dasherize %>-page.container';
+export { <%= entity.classify %>DetailComponent } from './<%= feature.dasherize %>-detail.container';
+export { <%= featurePlural.classify %>ShellComponent } from './<%= feature.dasherize %>-shell.component';

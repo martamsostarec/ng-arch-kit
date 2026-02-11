@@ -1,0 +1,40 @@
+<div class="<%= feature.dasherize %>-list">
+  @if (<%= feature.camelize %>().length === 0) {
+    <div class="empty-state">
+      <p>No <%= feature.dasherize %> found</p>
+    </div>
+  } @else {
+    <ul class="list">
+      @for (item of <%= feature.camelize %>(); track item.id) {
+        <li 
+          class="list-item"
+          tabindex="0"
+          [class.selected]="item.id === selectedId()"
+          (click)="itemSelect.emit(item)"
+          (keydown.enter)="itemSelect.emit(item)"
+          (keydown.space)="$event.preventDefault(); itemSelect.emit(item)">
+          <div class="item-content">
+            <span class="item-name">{{ item.name }}</span>
+            @if (item.description) {
+              <span class="item-description">{{ item.description }}</span>
+            }
+          </div>
+          <div class="item-actions">
+            <button 
+              class="btn-icon" 
+              (click)="onEdit($event, item)"
+              title="Edit">
+              ✎
+            </button>
+            <button 
+              class="btn-icon btn-danger" 
+              (click)="onDelete($event, item)"
+              title="Delete">
+              ✕
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>

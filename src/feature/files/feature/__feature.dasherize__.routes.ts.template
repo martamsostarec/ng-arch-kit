@@ -1,0 +1,15 @@
+import { Routes } from '@angular/router';
+import { <%= featurePlural.classify %>PageComponent } from './<%= feature.dasherize %>-page.container';
+
+export const <%= routesExportName %>: Routes = [
+  {
+    path: '',
+    component: <%= featurePlural.classify %>PageComponent,
+  },
+  {
+    path: ':id',
+    loadComponent: () =>
+      import('./<%= feature.dasherize %>-detail.container')
+        .then(m => m.<%= entity.classify %>DetailComponent),
+  },
+];

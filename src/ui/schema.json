@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "ng-arch-kit-ui",
+  "title": "Generate a dumb/presentational UI component",
+  "type": "object",
+  "properties": {
+    "domain": {
+      "type": "string",
+      "description": "The domain/module name (e.g., 'library')",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "What is the domain name?"
+    },
+    "feature": {
+      "type": "string",
+      "description": "The feature name (e.g., 'books')",
+      "$default": {
+        "$source": "argv",
+        "index": 1
+      },
+      "x-prompt": "What is the feature name?"
+    },
+    "name": {
+      "type": "string",
+      "description": "The component name (e.g., 'book-card')",
+      "$default": {
+        "$source": "argv",
+        "index": 2
+      },
+      "x-prompt": "What is the component name?"
+    },
+    "entity": {
+      "type": "string",
+      "description": "The entity type the component works with",
+      "alias": "e"
+    },
+    "inputs": {
+      "type": "string",
+      "description": "Comma-separated list of input properties (e.g., 'item:Book,selected:boolean')"
+    },
+    "outputs": {
+      "type": "string",
+      "description": "Comma-separated list of output events (e.g., 'select:Book,delete:string')"
+    },
+    "project": {
+      "type": "string",
+      "description": "The name of the project",
+      "$default": {
+        "$source": "projectName"
+      }
+    },
+    "skipTests": {
+      "type": "boolean",
+      "description": "Skip generating test files",
+      "default": false
+    }
+  },
+  "required": ["domain", "feature", "name"]
+}

@@ -1,0 +1,109 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, delay, of } from 'rxjs';
+import { 
+  <%= entity.classify %>, 
+  Create<%= entity.classify %>Dto, 
+  Update<%= entity.classify %>Dto 
+} from './<%= feature.dasherize %>.models';
+
+@Injectable({ providedIn: 'root' })
+export class <%= apiServiceName %> {
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = '/api/<%= feature.dasherize %>';
+
+  // Mock data for development - remove when connecting to real API
+  private mockData: <%= entity.classify %>[] = [
+    { id: '1', name: 'Sample <%= entity.classify %> 1', createdAt: new Date(), updatedAt: new Date() },
+    { id: '2', name: 'Sample <%= entity.classify %> 2', createdAt: new Date(), updatedAt: new Date() },
+    { id: '3', name: 'Sample <%= entity.classify %> 3', createdAt: new Date(), updatedAt: new Date() },
+  ];
+  private mockIdCounter = 4;
+
+  /**
+   * Get all <%= feature.dasherize %>
+   */
+  getAll(): Observable<<%= entity.classify %>[]> {
+    // TODO: Replace with real API call
+    // return this.http.get<<%= entity.classify %>[]>(this.baseUrl);
+    return of([...this.mockData]).pipe(delay(500));
+  }
+
+  /**
+   * Get a single <%= entity.camelize %> by ID
+   */
+  getById(id: string): Observable<<%= entity.classify %> | null> {
+    // TODO: Replace with real API call
+    // return this.http.get<<%= entity.classify %>>(`${this.baseUrl}/${id}`);
+    const item = this.mockData.find(e => e.id === id);
+    return of(item ?? null).pipe(delay(300));
+  }
+<% if (withCrud) { %>
+  /**
+   * Create a new <%= entity.camelize %>
+   */
+  create(dto: Create<%= entity.classify %>Dto): Observable<<%= entity.classify %>> {
+    // TODO: Replace with real API call
+    // return this.http.post<<%= entity.classify %>>(this.baseUrl, dto);
+    const newEntity: <%= entity.classify %> = {
+      ...dto,
+      id: String(this.mockIdCounter++),
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.mockData.push(newEntity);
+    return of(newEntity).pipe(delay(300));
+  }
+
+  /**
+   * Update an existing <%= entity.camelize %>
+   */
+  update(entity: <%= entity.classify %>): Observable<<%= entity.classify %>> {
+    // TODO: Replace with real API call
+    // return this.http.put<<%= entity.classify %>>(`${this.baseUrl}/${entity.id}`, entity);
+    const index = this.mockData.findIndex(e => e.id === entity.id);
+    if (index !== -1) {
+      const updated = { ...entity, updatedAt: new Date() };
+      this.mockData[index] = updated;
+      return of(updated).pipe(delay(300));
+    }
+    return of(entity).pipe(delay(300));
+  }
+
+  /**
+   * Partially update a <%= entity.camelize %>
+   */
+  patch(id: string, dto: Update<%= entity.classify %>Dto): Observable<<%= entity.classify %>> {
+    // TODO: Replace with real API call
+    // return this.http.patch<<%= entity.classify %>>(`${this.baseUrl}/${id}`, dto);
+    const index = this.mockData.findIndex(e => e.id === id);
+    if (index !== -1) {
+      const updated = { ...this.mockData[index], ...dto, updatedAt: new Date() };
+      this.mockData[index] = updated;
+      return of(updated).pipe(delay(300));
+    }
+    throw new Error('<%= entity.classify %> not found');
+  }
+
+  /**
+   * Delete a <%= entity.camelize %> by ID
+   */
+  delete(id: string): Observable<void> {
+    // TODO: Replace with real API call
+    // return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    this.mockData = this.mockData.filter(e => e.id !== id);
+    return of(undefined).pipe(delay(300));
+  }
+<% } %>
+  /**
+   * Search <%= feature.dasherize %> by query
+   */
+  search(query: string): Observable<<%= entity.classify %>[]> {
+    // TODO: Replace with real API call
+    // return this.http.get<<%= entity.classify %>[]>(`${this.baseUrl}/search`, { params: { q: query } });
+    const results = this.mockData.filter(e => 
+      e.name?.toLowerCase().includes(query.toLowerCase())
+    );
+    return of(results).pipe(delay(300));
+  }
+}

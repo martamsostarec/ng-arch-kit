@@ -1,0 +1,22 @@
+<div class="<%= component.dasherize %>">
+  <header class="page-header">
+    <a routerLink=".." class="back-link">&larr; Back</a>
+    <h1><%= classify(component.dasherize) %></h1>
+  </header>
+<% if (isContainer) { %>
+  @if (facade.loading()) {
+    <div class="loading">Loading...</div>
+  }
+
+  <section class="content">
+    @if (routeParams(); as params) {
+      <p>Route params: {{ params | json }}</p>
+    }
+    <!-- Add component content here -->
+  </section>
+<% } else { %>
+  <section class="content">
+    <!-- Add component content here -->
+  </section>
+<% } %>
+</div>
