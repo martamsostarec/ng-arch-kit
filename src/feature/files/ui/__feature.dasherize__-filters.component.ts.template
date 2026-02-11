@@ -1,6 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { <%= entity.classify %>Filters } from '../data-access';
 
 @Component({
   selector: 'app-<%= feature.dasherize %>-filters',
@@ -10,37 +11,28 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './<%= feature.dasherize %>-filters.component.scss'
 })
 export class <%= classify(feature.dasherize) %>FiltersComponent {
-  // Inputs
-  readonly activeFilters = input<Record<string, unknown>>({});
+  readonly activeFilters = input<<%= entity.classify %>Filters>({});
 
-  // Outputs
-  readonly filtersChange = output<Record<string, unknown>>();
+  readonly filtersChange = output<<%= entity.classify %>Filters>();
 
-  // Local state for form binding
   searchValue = '';
 
   hasActiveFilters(): boolean {
     const filters = this.activeFilters();
-    return Object.keys(filters).length > 0;
+    return Object.keys(filters).some(k => filters[k as keyof <%= entity.classify %>Filters] !== undefined);
   }
 
   onSearchChange(value: string): void {
     this.searchValue = value;
-    const filters = { ...this.activeFilters() };
-    
-    if (value) {
-      filters['search'] = value;
-    } else {
-      delete filters['search'];
-    }
-    
+    const filters: <%= entity.classify %>Filters = { ...this.activeFilters() };
+    filters.search = value || undefined;
     this.filtersChange.emit(filters);
   }
 
   onClearSearch(): void {
     this.searchValue = '';
-    const filters = { ...this.activeFilters() };
-    delete filters['search'];
+    const filters: <%= entity.classify %>Filters = { ...this.activeFilters() };
+    delete filters.search;
     this.filtersChange.emit(filters);
   }
 

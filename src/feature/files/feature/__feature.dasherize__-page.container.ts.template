@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';<% if (withFacade) { %>
 import { <%= facadeClassName %> } from '../data-access';<% } else { %>
 import { <%= storeClassName %> } from '../data-access';<% } %><% for (const comp of uiComponents) { %>
 import { <%= classify(feature.dasherize) %><%= classify(comp) %>Component } from '../ui';<% } %>
-import { <%= entity.classify %> } from '../data-access';
+import { <%= entity.classify %><% if (uiComponents.includes('filters')) { %>, <%= entity.classify %>Filters<% } %> } from '../data-access';
 
 @Component({
   selector: 'app-<%= feature.dasherize %>-page',
@@ -28,7 +28,7 @@ export class <%= featurePlural.classify %>PageComponent implements OnInit {
     this.<% if (withFacade) { %>facade.select(<%= entity.camelize %>.id)<% } else { %>store.select(<%= entity.camelize %>.id)<% } %>;
   }
 <% if (uiComponents.includes('filters')) { %>
-  onFiltersChange(filters: Record<string, unknown>): void {
+  onFiltersChange(filters: <%= entity.classify %>Filters): void {
     this.<% if (withFacade) { %>facade.setFilters(filters)<% } else { %>store.setFilters(filters)<% } %>;
   }
 <% } %>

@@ -40,8 +40,8 @@ export class BooksFacade {
     this.store.clearSelection();
   }
 
-  setFilters(filters: Record<string, unknown>): void {
-    this.store.setFilters(filters as BookFilters);
+  setFilters(filters: BookFilters): void {
+    this.store.setFilters(filters);
   }
 
   clearFilters(): void {

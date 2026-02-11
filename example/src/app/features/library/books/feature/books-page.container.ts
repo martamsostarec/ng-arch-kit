@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { BooksFacade, Book } from '../data-access';
+import { BooksFacade, Book, BookFilters } from '../data-access';
 import { BooksListComponent, BooksFiltersComponent } from '../ui';
 
 @Component({
@@ -27,7 +27,7 @@ export class BooksPageComponent implements OnInit {
     this.facade.select(book.id);
   }
 
-  onFiltersChange(filters: Record<string, unknown>): void {
+  onFiltersChange(filters: BookFilters): void {
     this.facade.setFilters(filters);
   }
 

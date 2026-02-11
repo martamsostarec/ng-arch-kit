@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { <%= entity.classify %> } from '../data-access';<% for (const comp of uiComponents) { %>
+import { <%= entity.classify %>, <%= entity.classify %>Filters } from '../data-access';<% for (const comp of uiComponents) { %>
 import { <%= classify(feature.dasherize) %><%= classify(comp) %>Component } from '../ui';<% } %>
 
 @Component({
@@ -14,18 +14,16 @@ import { <%= classify(feature.dasherize) %><%= classify(comp) %>Component } from
   styleUrl: './<%= feature.dasherize %>-shell.component.scss'
 })
 export class <%= featurePlural.classify %>ShellComponent {
-  // Inputs
   readonly <%= feature.camelize %> = input.required<<%= entity.classify %>[]>();
   readonly selectedId = input<string | null>(null);
-  readonly activeFilters = input<Record<string, unknown>>({});
+  readonly activeFilters = input<<%= entity.classify %>Filters>({});
   readonly loading = input(false);
   readonly error = input<string | null>(null);
 
-  // Outputs
   readonly itemSelect = output<<%= entity.classify %>>();
   readonly edit = output<<%= entity.classify %>>();
   readonly deleteItem = output<<%= entity.classify %>>();
-  readonly filtersChange = output<Record<string, unknown>>();
+  readonly filtersChange = output<<%= entity.classify %>Filters>();
   readonly create = output<void>();
   readonly retry = output<void>();
 }

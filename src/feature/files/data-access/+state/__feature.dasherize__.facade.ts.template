@@ -1,6 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { <%= storeClassName %> } from './<%= feature.dasherize %>.store';
-import { <%= entity.classify %> } from '../<%= feature.dasherize %>.models';
+import { <%= entity.classify %>, <%= entity.classify %>Filters } from '../<%= feature.dasherize %>.models';
 
 @Injectable({ providedIn: 'root' })
 export class <%= facadeClassName %> {
@@ -37,8 +37,8 @@ export class <%= facadeClassName %> {
     this.store.clearSelection();
   }
 
-  setFilters(filters: Record<string, unknown>): void {
-    this.store.setFilters(filters as any);
+  setFilters(filters: <%= entity.classify %>Filters): void {
+    this.store.setFilters(filters);
   }
 
   clearFilters(): void {
